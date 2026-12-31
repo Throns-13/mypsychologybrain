@@ -5,57 +5,239 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Knowledge Graph</title>
-    
-<style>
 
-    body {
-        background: #101014;
-        color: white;
-        font-family: Arial, sans-serif;
-        margin: 0;
-        padding: 30px;
-    }
+    <title>Knowledge Graph Studio</title>
 
-    h1 {
-        color: #a78bfa;
-    }
+    <style>
 
-    .container {
-        max-width: 1000px;
-        margin: auto;
-    }
+        /* 1. ตั้งค่าพื้นฐาน */
 
-    .node {
-        display: inline-block;
-        background: #20202a;
-        border: 1px solid #6d5aa6;
-        padding: 20px;
-        margin: 10px;
-        border-radius: 12px;
-    }
+        * {
+            box-sizing: border-box;
+        }
 
-</style>
+        body {
+            margin: 0;
+            background: #101014;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+
+
+        /* 2. Header */
+
+        .header {
+            height: 65px;
+            background: #19191f;
+            border-bottom: 1px solid #30303a;
+
+            display: flex;
+            align-items: center;
+            padding: 0 25px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            color: #b69aff;
+        }
+
+
+        /* 3. Layout หลัก */
+
+        .layout {
+            display: flex;
+            min-height: calc(100vh - 65px);
+        }
+
+
+        /* 4. Sidebar */
+
+        .sidebar {
+            width: 220px;
+            background: #19191f;
+            border-right: 1px solid #30303a;
+            padding: 20px;
+        }
+
+        .sidebar h3 {
+            color: #9999a8;
+            font-size: 13px;
+        }
+
+        .menu {
+            padding: 12px;
+            margin-bottom: 8px;
+            background: #25252e;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+
+        /* 5. Workspace */
+
+        .workspace {
+            flex: 1;
+            padding: 35px;
+        }
+
+        .workspace h1 {
+            color: #b69aff;
+        }
+
+        .description {
+            color: #9999a8;
+        }
+
+
+        /* 6. Knowledge Cards */
+
+        .cards {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(180px, 1fr));
+
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: #1c1c25;
+            border: 1px solid #393344;
+            border-radius: 12px;
+            padding: 22px;
+
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            border-color: #a78bfa;
+            transform: translateY(-3px);
+        }
+
+        .card h2 {
+            font-size: 18px;
+            color: #c4adff;
+        }
+
+        .card p {
+            font-size: 13px;
+            color: #9999a8;
+        }
+
+
+        /* 7. Responsive */
+
+        @media (max-width: 600px) {
+
+            .sidebar {
+                width: 140px;
+                padding: 10px;
+            }
+
+            .workspace {
+                padding: 18px;
+            }
+
+        }
+
+    </style>
 
 </head>
 
+
 <body>
 
-<div class="container">
+    <!-- HEADER -->
 
-    <h1>Knowledge Graph Studio</h1>
+    <header class="header">
 
-    <p>Explore the world of knowledge.</p>
+        <div class="logo">
+            Knowledge Graph Studio
+        </div>
 
-    <h2>Knowledge Categories</h2>
+    </header>
 
-    <div class="node">Science</div>
 
-    <div class="node">Technology</div>
+    <!-- MAIN LAYOUT -->
 
-    <div class="node">Psychology</div>
+    <div class="layout">
 
-</div>
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <h3>KNOWLEDGE MENU</h3>
+
+            <div class="menu">All Knowledge</div>
+
+            <div class="menu">Science</div>
+
+            <div class="menu">Technology</div>
+
+            <div class="menu">Psychology</div>
+
+        </aside>
+
+
+        <!-- WORKSPACE -->
+
+        <main class="workspace">
+
+            <h1>Knowledge Universe</h1>
+
+            <p class="description">
+                Explore, connect and create knowledge.
+            </p>
+
+
+            <!-- KNOWLEDGE CARDS -->
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <h2>Science</h2>
+
+                    <p>
+                        Explore scientific knowledge
+                        and natural phenomena.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h2>Technology</h2>
+
+                    <p>
+                        Explore technology,
+                        innovation and engineering.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h2>Psychology</h2>
+
+                    <p>
+                        Explore human thought,
+                        emotions and behavior.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </main>
+
+    </div>
 
 </body>
+
 </html>
